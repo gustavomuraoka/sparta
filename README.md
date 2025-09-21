@@ -51,6 +51,9 @@ Utilizei Python, pelos motivos listados a seguir:
 - Ter sido a linguagem indicada no PDF recebido com a proposta do desafio;
 - Possuir experiência na linguagem, que facilita o desenvolvimento do projeto.
 
+### Uso do FastAPI
+Essa escolha foi pensada se baseando em características dos 3 principais frameworks Python para o desenvolvimento de servidores Web. O Django é um framework grande, complexo e que adiciona possibilidades que não eram necessárias, sendo assim, foi descartado pois existiam opções mais adequadas para as características do problema. Flask é simples e de fácil utilização, porém, o FastAPI é um framework que além de ser simples é mais completo e dá possibilidades de um desenvolvimento mais suavizado, além disso, por ter menos experiência com o FastAPI, observei uma oportunidade adicional de aprendizagem.
+
 ### Estrutura do Projeto
 Foi procurado um modelo que fosse compatível com os modelos já utilizados no mercado, sendo de fácil entendimento, manutenção, alteração, etc. Como o desafio não é extenso, não foi necessário adicionar maior complexidade à estruturação do projeto, logo, a estrutura foi pensado para estar bem posicionada quanto à critérios de simplicidade, praticidade e usabilidade de modo geral.
 
