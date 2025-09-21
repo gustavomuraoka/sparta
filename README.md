@@ -19,6 +19,11 @@ docker-compose up --build -d
 ```
 #### PS: Garanta estar no mesmo diretório do docker-compose.yml
 
+#### Algumas versões do Docker podem apresentar problemas no docker-compose com hífen, caso haja algum problema:
+```bash
+docker compose up --build -d
+```
+
 ### Opção 2: Instalação Local
 
 #### 1. Instalar dependências
@@ -47,7 +52,12 @@ Utilizei Python, pelos motivos listados a seguir:
 - Possuir experiência na linguagem, que facilita o desenvolvimento do projeto.
 
 ### Estrutura do Projeto
-Foi procurado um modelo que fosse compatível com os modelos já utilizados no mercado, sendo de fácil entendimento, manutenção, alteração, etc. Como o desafio não é extenso, não foi necessário adicionar maior complexidade à estruturação do projeto, logo, a estrutura foi pensado para estar bem posicionada quanto à critérios de simplicidade, praticidade e usabilidade de modo geral. 
+Foi procurado um modelo que fosse compatível com os modelos já utilizados no mercado, sendo de fácil entendimento, manutenção, alteração, etc. Como o desafio não é extenso, não foi necessário adicionar maior complexidade à estruturação do projeto, logo, a estrutura foi pensado para estar bem posicionada quanto à critérios de simplicidade, praticidade e usabilidade de modo geral.
+
+### Método de Cálculo
+A decisão mais importante do projeto certamente foi o método de cálculo utilizado, isso se dá ao fato de que essa escolha impacta a performance para dados muito extensos, que pode se tornar um gargalo. Houve um trade-off importante, onde o calculo foi separado em etapas, em detrimento ao cálculo unificado, isso gera um cenário onde:
+- Pior performance relativa: Como utilizamos uma função a mais do que em um sistema unificado, temos um 'for loop' adicional ( Θ(M) ), que é pouco desejável em questão de performance para um alto número de cotistas;
+- Melhor capacidade de gerenciar o cálculo corretamente: O computador tem uma notável dificuldade em representar números com pontos flutuantes, sendo assim, reduzir o número de divisões (que certamente gerariam números com pontos flutuantes complexos) é interessante pois diminuímos o número de eventos onde se criariam discrepâncias entre os resultados desejados e recebidos, trazendo uma confiabilidade melhor para os dados. Além disso, dentre todas operações matemáticas básicas, a divisão é a que possuí maior custo de processamento, logo, diminuir a ocorrência das operações ao menos suaviza os efeitos de um processo segmentado.
 
 
 
