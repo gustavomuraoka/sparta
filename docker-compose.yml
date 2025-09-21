@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  sparta-desafio:
+    build: .
+    ports:
+      - "8000:8000"
+    container_name: sparta-desafio
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+    volumes:
+      - .:/app
+    networks:
+      - fastapi-network
+
+networks:
+  fastapi-network:
+    driver: bridge
+
